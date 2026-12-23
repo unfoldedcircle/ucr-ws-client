@@ -9,22 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 _Changes in the next release_
 
+---
+
+## v0.4.0 - 2026-12-23
 ### Added
 - `ucr-ws-client` crate: the WebSocket client without Actix, for async applications on Tokio. A `WsClient` handle
   makes the requests (`connect()`, `send_text()`, `disconnect()`, `close()`, `reconnect()`, `stop()`, ...); the client
   reports to a `WsEvents` stream of `WsEvent`s (`spawn_events()`) or calls a `WebSocketMessageHandler` (`spawn()`).
-  `build()` returns the task of the client as a future, to run it with a spawner of your choice.
-- `Error::Stopped`: the answer of a client that stopped.
+  `build()` returns the task of the client as a future, to run it with a spawner of your choice ([#22](https://github.com/unfoldedcircle/actix-ws-client/pull/22)).
+- `Error::Stopped`: the answer of a client that stopped ([#22](https://github.com/unfoldedcircle/actix-ws-client/pull/22)).
 
 ### Changed
 - **Breaking:** the `actix-ws-client` crate is renamed to `actix-ucr-ws-client`. Its API is unchanged: rename the
-  dependency and replace `actix_ws_client` with `actix_ucr_ws_client` in the code.
+  dependency and replace `actix_ws_client` with `actix_ucr_ws_client` in the code ([#22](https://github.com/unfoldedcircle/actix-ws-client/pull/22)).
 - The actor is a thin wrapper around a `ucr-ws-client` client, which runs as a task of its own. The handler is still
-  called on the thread of the actor.
+  called on the thread of the actor ([#22](https://github.com/unfoldedcircle/actix-ws-client/pull/22)).
 - **Breaking:** the reply of `IsConnected` is a `ResponseFuture<bool>` instead of a `bool`. Nothing changes for
-  `addr.send(IsConnected).await`.
-
----
+  `addr.send(IsConnected).await` ([#22](https://github.com/unfoldedcircle/actix-ws-client/pull/22)).
 
 ## v0.3.0 - 2026-11-26
 ### Added
